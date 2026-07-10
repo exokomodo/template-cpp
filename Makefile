@@ -39,21 +39,24 @@ endif
 
 .PHONY: configure
 configure: ## Configure CMake cache
-	cmake --preset debug
+	cmake -S . -B build \
+		-DJAMESAORSON_TEMPLATE_CPP_BUILD_EXAMPLES=ON \
+		-DJAMESAORSON_TEMPLATE_CPP_BUILD_TESTS=ON \
+		-DCMAKE_BUILD_TYPE=$(CMAKE_BUILD_TYPE)
 
 .PHONY: build
 build: ## Build the library
-	cmake --build build/debug \
+	cmake --build build \
 		--target jamesaorson.template_cpp
 
-.PHONY: build/examples
-build/examples: ## Build all examples
-	cmake --build build/debug
+.PHONY: build/all/examples
+build/all/examples: ## Build all examples
+	cmake --build build
 
 .PHONY: test
 test: ## Build and run all tests
-	cmake --build build/debug
-	cd build/debug && ctest
+	cmake --build build
+	cd build && ctest
 
 .PHONY: format
 format: ## Format all source files
