@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: make setup
+
+      - name: Configure
+        run: make configure
+
+      - name: Build library
+        run: make build
+
+      - name: Build examples
+        run: make build/examples
+
+      - name: Test
+        run: make test
