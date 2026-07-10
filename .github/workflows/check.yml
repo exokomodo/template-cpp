@@ -15,12 +15,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
       - name: Install clang-format
         run: |
           sudo apt-get update
           sudo apt-get install -y \
             clang-format
 
-      - name: Check code quality
+      - name: Check C++ code
         run: |
-          make check
+          make check/cpp
+
+      - name: Check Markdown
+        run: |
+          make check/markdown

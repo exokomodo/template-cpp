@@ -4,7 +4,7 @@ A minimal C++ library template.
 
 ## Structure
 
-```
+```text
 include/template_cpp/   # Public headers
 src/template_cpp/       # Library sources
 tests/                  # Tests (GTest via FetchContent)

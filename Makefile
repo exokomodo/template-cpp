@@ -49,8 +49,15 @@ build: ## Build all targets
 	cmake --build --preset $(CMAKE_PRESET)
 
 .PHONY: check
-check: ## Check formatting (dry-run)
-	$(MAKE) format/common CLANG_FORMAT_OPTIONS="--dry-run --Werror"
+check: check/cpp check/markdown ## Check all formatting
+
+.PHONY: check/cpp
+check/cpp: ## Check C++ formatting
+	$(MAKE) format/cpp/common CLANG_FORMAT_OPTIONS="--dry-run --Werror"
+
+.PHONY: check/markdown
+check/markdown: ## Check markdown formatting
+	npm run lint:markdown
 
 .PHONY: clean
 clean: ## Remove build artifacts
@@ -61,14 +68,21 @@ configure: ## Configure CMake cache
 	cmake --preset $(CMAKE_PRESET)
 
 .PHONY: format
-format: ## Format all source files
-	$(MAKE) format/common CLANG_FORMAT_OPTIONS="-i"
+format: format/cpp format/markdown ## Format all files
 
-.PHONY: format/common
-format/common:
+.PHONY: format/cpp
+format/cpp: ## Format all C++ source files
+	$(MAKE) format/cpp/common CLANG_FORMAT_OPTIONS="-i"
+
+.PHONY: format/cpp/common
+format/cpp/common:
 	find . -type f \( -name "*.h" -o -name "*.hpp" -o -name "*.cpp" \) \
 		-not -path "./build/*" \
 		-print0 | xargs -0 clang-format $(CLANG_FORMAT_OPTIONS)
+
+.PHONY: format/markdown
+format/markdown: ## Format all markdown files
+	npm run format:markdown
 
 .PHONY: test
 test: ## Build and run all tests
