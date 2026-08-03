@@ -8,3 +8,5 @@ updates:
       interval: weekly
     commit-message:
       prefix: "chore(deps/github-actions): "
+    labels:
+      - "dependabot"
