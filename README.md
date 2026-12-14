@@ -1,3 +1,8 @@
+> **Archived (Read-Only):** This repository is preserved for historical reference.
+> Superseded by **[exokomodo/templates](https://github.com/exokomodo/templates)** — unified multi-language project templates.
+
+---
+
 # template-cpp
 
 A minimal C++ library template.
